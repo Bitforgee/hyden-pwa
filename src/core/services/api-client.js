@@ -19,9 +19,12 @@ export class ApiClient {
             'Accept': 'application/json'
         };
 
-        const token = AuthService.getToken();
-        if (token) {
-            defaultHeaders['Authorization'] = `Bearer ${token}`;
+        // Só adiciona token se não for requisição anônima
+        if (!options.skipAuth) {
+            const token = AuthService.getToken();
+            if (token) {
+                defaultHeaders['Authorization'] = `Bearer ${token}`;
+            }
         }
 
         const config = {
@@ -46,10 +49,15 @@ export class ApiClient {
 
             const response = await fetch(url, config);
             
-            // Ignora redirecionamento de sessão se for erro no próprio login (ex: senha errada)
-            if (response.status === 401 && !endpoint.includes('/login')) {
+            // Ignora redirecionamento de sessão se for requisição anônima ou erro no login
+            if (response.status === 401 && !endpoint.includes('/login') && !options.skipAuth) {
                 AuthService.logout();
                 throw new Error('Sessão expirada');
+            }
+
+            // Trata 404 como "não encontrado" - retorna dados vazios
+            if (response.status === 404) {
+                return { data: [], notFound: true };
             }
 
             if (!response.ok) {
@@ -69,6 +77,11 @@ export class ApiClient {
 
         } catch (error) {
             console.error(`[API Error] ${endpoint}:`, error);
+            console.error(`[API Error] Full details:`, {
+                name: error.name,
+                message: error.message,
+                stack: error.stack
+            });
             if (error.message === 'Failed to fetch' || error.message.includes('NetworkError')) {
                 throw new Error(`Não foi possível conectar ao servidor (${AppConfig.API_BASE_URL}). Verifique se a API está rodando e se o certificado SSL é aceito.`);
             }
@@ -80,8 +93,15 @@ export class ApiClient {
         return this.request(endpoint, { method: 'GET' });
     }
 
-    static async post(endpoint, body) {
-        return this.request(endpoint, { method: 'POST', body });
+    static async post(endpoint, body, options = {}) {
+        return this.request(endpoint, { method: 'POST', body, ...options });
+    }
+
+    /**
+     * POST sem autenticação (para registro, login, etc)
+     */
+    static async postAnonymous(endpoint, body) {
+        return this.request(endpoint, { method: 'POST', body, skipAuth: true });
     }
 
     static async put(endpoint, body) {

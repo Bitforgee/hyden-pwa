@@ -92,7 +92,7 @@ export class AuthService {
             return { success: true };
         }
 
-        return ApiClient.post('/v1/auth/send-verification-code', { email, name, purpose });
+        return ApiClient.postAnonymous('/v1/auth/send-verification-code', { email, name, purpose });
     }
 
     /**
@@ -110,7 +110,7 @@ export class AuthService {
             throw new Error('Código inválido');
         }
 
-        return ApiClient.post('/v1/auth/verify-code', { email, purpose, code });
+        return ApiClient.postAnonymous('/v1/auth/verify-code', { email, purpose, code });
     }
 
     /**
@@ -152,7 +152,7 @@ export class AuthService {
             return { success: true };
         }
 
-        return ApiClient.post('/v1/users', userData);
+        return ApiClient.postAnonymous('/v1/users', userData);
     }
 
     /**
