@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cadastrar Novo Vaso - Hyden</title>
+    <!-- Link local CSS -->
+    <link href="/src/shared/styles/main.css" rel="stylesheet">
+    <link href="/src/shared/styles/fonts.css" rel="stylesheet">
+    <link href="./vase_new.css" rel="stylesheet">
+</head>
+
+<!-- Use project fonts (Lexend) and Tailwind colors -->
+<body class="bg-background-light dark:bg-background-dark font-lexend text-gray-800 dark:text-gray-200 overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Back Button -->
+            <a href="../list/index.html" class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-400 -ml-2">
+                <span class="material-symbols-outlined text-2xl">arrow_back</span>
+            </a>
+
+            <!-- Title -->
+            <h1 class="flex-1 text-center text-xl sm:text-2xl font-bold leading-tight tracking-[-0.015em] text-deep-green dark:text-gray-100">Adicionar Vaso</h1>
+            
+            <!-- Placeholder for right icon/button -->
+            <div class="size-10"></div> 
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 pt-24 pb-12 w-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
+        <div class="flex flex-col items-center gap-8 sm:gap-10 w-full max-w-lg mx-auto">
+            
+            <!-- Camera View (Hidden by default) -->
+            <div id="camera-container" class="hidden w-full flex flex-col gap-4">
+                <video id="camera-video" class="w-full rounded-xl bg-black" autoplay playsinline></video>
+                <div class="flex gap-3 justify-center">
+                    <button id="close-camera-btn" class="px-6 py-2 rounded-lg bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-semibold hover:bg-gray-400 dark:hover:bg-gray-600 transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined">close</span>Fechar
+                    </button>
+                    <button id="capture-photo-btn" class="px-6 py-2 rounded-lg bg-deep-green text-white font-semibold hover:bg-medium-green transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined">camera</span>Capturar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Options Container (Hidden when camera is open) -->
+            <div id="options-container" class="w-full flex flex-col gap-6 sm:gap-8 animate-fade-in" style="animation-delay: 0.4s;">
+                
+                <!-- Instructions Section -->
+                <div class="w-full p-4 sm:p-6 rounded-2xl bg-medium-green/10 dark:bg-medium-green/20 border border-medium-green/30 dark:border-medium-green/40 animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="flex gap-3 items-start">
+                        <span class="material-symbols-outlined text-medium-green text-2xl flex-shrink-0 mt-0.5">lightbulb</span>
+                        <div class="flex flex-col gap-2">
+                            <p class="text-sm sm:text-base font-semibold text-deep-green dark:text-gray-100">
+                                Escolha o melhor método para você
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                                Selecione uma das opções abaixo. O QR Code é o método mais rápido e recomendado.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Option 1: Scan QR Code -->
+                <button class="vase-option-btn" data-action="scan-qr">
+                    <div class="vase-option-btn__icon">
+                        <span class="vase-option-btn__icon-symbol">qr_code_scanner</span>
+                    </div>
+                    <div class="vase-option-btn__content">
+                        <p class="vase-option-btn__title">Escanear QR Code</p>
+                        <p class="vase-option-btn__description">Use a câmera para digitalizar o código do vaso</p>
+                    </div>
+                </button>
+
+                <!-- Option 2: Select from Gallery -->
+                <button class="vase-option-btn" data-action="gallery-qr">
+                    <div class="vase-option-btn__icon">
+                        <span class="vase-option-btn__icon-symbol">image_search</span>
+                    </div>
+                    <div class="vase-option-btn__content">
+                        <p class="vase-option-btn__title">Selecionar da Galeria</p>
+                        <p class="vase-option-btn__description">Escolha uma imagem do QR Code do seu arquivo</p>
+                    </div>
+                </button>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="./vase_new.js"></script>
+</body>
+
+</html>

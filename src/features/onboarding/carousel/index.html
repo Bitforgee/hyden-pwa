@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <meta name="apple-mobile-web-app-capable" content="true" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Hyden - Cuidado Inteligente com Plantas</title>
+
+
+    <link rel="stylesheet" href="/src/shared/styles/main.css" />
+    <link rel="stylesheet" href="/src/shared/styles/fonts.css" />
+    <link rel="stylesheet" href="./carousel.css" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display overflow-x-hidden">
+    <div class="relative w-full min-h-dvh flex flex-col bg-background-light dark:bg-background-dark">
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col w-full">
+            <!-- Carousel Container -->
+            <div class="flex-1 flex items-center justify-center w-full px-3 py-4 sm:px-4 sm:py-6 md:py-8">
+                <div class="w-full max-w-2xl carousel-container">
+                    <div class="carousel-wrapper" id="carouselWrapper">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide">
+                            <div class="w-full flex flex-col items-center">
+                                <div class="w-full bg-center bg-no-repeat bg-contain overflow-hidden rounded-2xl carousel-image"
+                                    style='background-image: url("/src/assets/img/plant.png"); background-size: contain; background-position: center; background-color: transparent;'>
+                                </div>
+                                <h1 class="carousel-title mt-4 sm:mt-5 md:mt-6">
+                                    Cuide das suas plantas sem esforço
+                                </h1>
+                                <p class="carousel-description mt-2 sm:mt-3">
+                                    Hyden ajuda você a monitorar e automatizar o cuidado das suas plantas sem esforço,
+                                    unindo tecnologia e natureza.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide">
+                            <div class="w-full flex flex-col items-center">
+                                <div class="w-full bg-center bg-no-repeat bg-contain overflow-hidden rounded-2xl carousel-image"
+                                    style='background-image: url("/src/assets/img/people.png"); background-size: contain; background-position: center; background-color: transparent;'>
+                                </div>
+                                <h1 class="carousel-title mt-4 sm:mt-5 md:mt-6">
+                                    Monitore em tempo real
+                                </h1>
+                                <p class="carousel-description mt-2 sm:mt-3">
+                                    Receba alertas e visualize dados para manter suas plantas perfeitamente hidratadas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="carousel-slide">
+                            <div class="w-full flex flex-col items-center">
+                                <div class="w-full bg-center bg-no-repeat bg-contain overflow-hidden rounded-2xl carousel-image"
+                                    style='background-image: url("/src/assets/img/smart_vase.png"); background-size: contain; background-position: center; background-color: transparent;'>
+                                </div>
+                                <h1 class="carousel-title mt-4 sm:mt-5 md:mt-6">
+                                    Irrigação automática
+                                </h1>
+                                <p class="carousel-description mt-2 sm:mt-3">
+                                    O vaso monitora a umidade do solo e irriga a planta apenas quando necessário,
+                                    garantindo
+                                    que ela receba a quantidade perfeita de cuidado.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <footer class="w-full px-3 py-4 sm:px-4 sm:py-6 md:py-8 flex flex-col items-center gap-4 sm:gap-5">
+                <!-- Dots Navigation -->
+                <div class="flex flex-row items-center justify-center gap-2 sm:gap-3">
+                    <div class="dot rounded-full cursor-pointer transition-all active" data-slide="0"></div>
+                    <div class="dot rounded-full cursor-pointer transition-all inactive" data-slide="1"></div>
+                    <div class="dot rounded-full cursor-pointer transition-all inactive" data-slide="2"></div>
+                </div>
+
+                <!-- Next Button -->
+                <button id="nextBtn"
+                    class="w-full max-w-xs cursor-pointer flex items-center justify-center overflow-hidden rounded-full h-11 sm:h-12 px-6 bg-deep-green text-white font-bold leading-normal tracking-wide hover:bg-opacity-90 active:bg-opacity-75 transition-all duration-200">
+                    <span class="truncate">Próximo</span>
+                </button>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="./carousel.js"></script>
+</body>
+
+</html>

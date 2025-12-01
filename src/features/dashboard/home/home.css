@@ -1,0 +1,58 @@
+/* ===== HOME PAGE STYLES ===== */
+
+/* Base / Mobile Styles (320px - 640px) */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slideUp {
+    animation: slideUp 0.3s ease-out;
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+}
+
+/* Plant Card Hover Effect */
+.bg-medium-green\/10 {
+    background-color: rgba(45, 74, 53, 0.1);
+}
+
+.dark .bg-medium-green\/10 {
+    background-color: rgba(45, 74, 53, 0.2);
+}
+
+/* Stats Cards */
+.bg-white {
+    background-color: #ffffff;
+}
+
+.dark .bg-gray-800 {
+    background-color: #1f2937;
+}
+
+/* Tablet Styles (768px+) */
+@media (min-width: 768px) {
+    #profileMenu {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .dark .bg-gray-900 {
+        background-color: #111827;
+    }
+}

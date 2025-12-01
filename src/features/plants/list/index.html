@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html class="light" lang="pt">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Minhas Plantas - Hyden</title>
+    <link href="/src/shared/styles/main.css" rel="stylesheet">
+    <link href="./my-plants.css" rel="stylesheet">
+    <link href="/src/shared/styles/fonts.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-lexend text-gray-800 dark:text-gray-200 overflow-x-hidden">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Back Button -->
+            <a href="../../dashboard/home/index.html" class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-400 -ml-2">
+                <span class="material-symbols-outlined text-2xl">arrow_back</span>
+            </a>
+
+            <!-- Title -->
+            <h1 class="text-lg sm:text-xl font-bold leading-tight tracking-[-0.015em] text-center absolute left-1/2 -translate-x-1/2">
+                Minhas Plantas
+            </h1>
+
+            <!-- Add Button (Header) -->
+            <button class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-medium-green -mr-2">
+                <span class="material-symbols-outlined text-2xl">add</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-8 min-h-screen">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Plants Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+                
+                <!-- Widget 1 (Monstera) -->
+                <div class="plant-card animate-fade-in opacity-0 flex flex-col rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 p-4 group cursor-pointer">
+                    <div class="w-full flex justify-between items-start mb-4">
+                        <div class="w-16 h-16 bg-center bg-no-repeat bg-contain group-hover:scale-110 transition-transform duration-300"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPCvl3UPlG0IW-YlBjMhVvz9exsviXfxwJSRJTv7TMt9jLzRJ9lhzHi2n7lLj17ANKsVfDO8p3tcl1uDZqjbsZaJ6D_WruUQiQh-dvDKy4cgNkHe_auNCwo-3S9FmtfVH5GkzNADcB1zD7wd3sBKvxLKEPuJMY62o_k0T7ceO2UBYHKnM8u2yYpXxS5cgdK8NVHPO4gAHR-etQwgFzH-pZqr0RKoxmlc1erq8ufjmSn2dOl7Daqut28nq7G10sSe9sgvhAIpjCq-o");'>
+                        </div>
+                        <div class="size-3 rounded-full bg-status-ok mt-1 ring-2 ring-white dark:ring-gray-800"></div>
+                    </div>
+                    <div class="flex flex-col flex-1 justify-end gap-1">
+                        <p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal truncate">Monstera</p>
+                        <p class="text-gray-600 dark:text-gray-400 text-xl font-bold leading-normal">75%</p>
+                    </div>
+                </div>
+
+                <!-- Widget 2 (Sansevieria) -->
+                <div class="plant-card animate-fade-in opacity-0 flex flex-col rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 p-4 group cursor-pointer">
+                    <div class="w-full flex justify-between items-start mb-4">
+                        <div class="w-16 h-16 bg-center bg-no-repeat bg-contain group-hover:scale-110 transition-transform duration-300"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAyk6nROp8AsHa2sMTwrLSXfozxE2N1dqkaPj-YsUaUR7oUAVlZL4911l5i8H7YWhTr7fxXdn1fYlpGqZPlU8a258MlPTgcto855vaEbtUxLQCJ4v-guR97D0hEf_JoJHfkyJllJXhO1HvZgm9aTc0MGKXsRX2W0CXHx6oZ2j39JYMxCuBcsz-KIBpR1DIvGOAIHttv5_CUm8oo71RSieKet87MWm06MtpYYjTiP57a_56FVHGaNsa8k_5SPaBaTuJ-y54V5u2ux6I");'>
+                        </div>
+                        <div class="size-3 rounded-full bg-status-warning mt-1 ring-2 ring-white dark:ring-gray-800"></div>
+                    </div>
+                    <div class="flex flex-col flex-1 justify-end gap-1">
+                        <p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal truncate">Sansevieria</p>
+                        <p class="text-gray-600 dark:text-gray-400 text-xl font-bold leading-normal">45%</p>
+                    </div>
+                </div>
+
+                <!-- Widget 3 (Orquídea) -->
+                <div class="plant-card animate-fade-in opacity-0 flex flex-col rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 p-4 group cursor-pointer">
+                    <div class="w-full flex justify-between items-start mb-4">
+                        <div class="w-16 h-16 bg-center bg-no-repeat bg-contain group-hover:scale-110 transition-transform duration-300"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB1LB43DTLa72kJM06QilgPbLXCeISn5rqna8eTqWuiHr7ubITs25YW-x0Kw0hNeP79BWK7uG_HCH7DDMzE1VZH_RJUQ_MULLMEVzWyB7l8zXLItUS8hNr35f3dj2SQjMZgOZJgap2RkIc6V4VtbUbd4mVrGhjiWP2A9vRPHMB3NyhmqtseE5y-vMsVIT3QKHwLqs6GDJQmLSoT9QYYbx7AI6JBVR3NXv0vj9GMmuspOdJ6yTaC-3UsFGCoifQCTJs5U6nyj3rD-RE");'>
+                        </div>
+                        <div class="size-3 rounded-full bg-status-critical mt-1 ring-2 ring-white dark:ring-gray-800"></div>
+                    </div>
+                    <div class="flex flex-col flex-1 justify-end gap-1">
+                        <p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal truncate">Orquídea</p>
+                        <p class="text-gray-600 dark:text-gray-400 text-xl font-bold leading-normal">25%</p>
+                    </div>
+                </div>
+
+                <!-- Widget 4 (Zamioculca) -->
+                <div class="plant-card animate-fade-in opacity-0 flex flex-col rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 p-4 group cursor-pointer">
+                    <div class="w-full flex justify-between items-start mb-4">
+                        <div class="w-16 h-16 bg-center bg-no-repeat bg-contain group-hover:scale-110 transition-transform duration-300"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBsZsCRUOswTxGmhbFj2qwoA2F1ZqfTkY9oDRHC4eighkleicKfSXecQSbKNyi7V5lssQQp_OMM-4JLtUuQquQj_CVFYYjedFCKeZbd_FfSaEjOr1aIEsGkg_YmkMUUnMTh7hV4fO2O6VUpyYCt_e_5-p1pnx4uZ6S0aWInHu7778DKs1l6sE60nqFkrl4Bl_fN7WX5sBmPlzj-Ov9ydx2Z-P190-QsZghuQiwwop0veovaz7zih4JFzneDqudxZzlhuCkdaAhtYUM");'>
+                        </div>
+                        <div class="size-3 rounded-full bg-status-ok mt-1 ring-2 ring-white dark:ring-gray-800"></div>
+                    </div>
+                    <div class="flex flex-col flex-1 justify-end gap-1">
+                        <p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal truncate">Zamioculca</p>
+                        <p class="text-gray-600 dark:text-gray-400 text-xl font-bold leading-normal">90%</p>
+                    </div>
+                </div>
+
+                 <!-- Widget 5 (Ficus) -->
+                 <div class="plant-card animate-fade-in opacity-0 flex flex-col rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 p-4 group cursor-pointer">
+                    <div class="w-full flex justify-between items-start mb-4">
+                        <div class="w-16 h-16 bg-center bg-no-repeat bg-contain group-hover:scale-110 transition-transform duration-300"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDupZM9WHtO6fXeDsD8z-ZZmWTu3Xxs3lUEBfXG7U7oda0-cXd78XsqAIeinp00ku-ErhnN1Iun83ZNJFbp72E3SpAtilZfcGNQ_zyNEVFm8vcGYXg92s1GORaT5MD523dEsF4PjO9EzpTS6XA9MPoagY781Djf3RQ9CyoV9PvFFgq27iE-p2ftAUSRBV3UpRlhkNjCaICh06WuMngsb9nwArWjmBQn69-yYPe_5a6rrRQY1kDd3ALjYjtcrBV1zJCb54Hy_93Q_w0");'>
+                        </div>
+                        <div class="size-3 rounded-full bg-status-warning mt-1 ring-2 ring-white dark:ring-gray-800"></div>
+                    </div>
+                    <div class="flex flex-col flex-1 justify-end gap-1">
+                        <p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal truncate">Ficus Lyrata</p>
+                        <p class="text-gray-600 dark:text-gray-400 text-xl font-bold leading-normal">42%</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="./my-plants.js"></script>
+</body>
+
+</html>

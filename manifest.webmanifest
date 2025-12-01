@@ -1,0 +1,8 @@
+{
+    "name": "Hyden",
+    "short_name": "Hyden",
+    "display": "standalone",
+    "start_url": "/",
+    "theme_color": "#081715",
+    "background_color": "#fff"
+}

@@ -1,0 +1,11 @@
+/* Mobile-first base styles */
+body {
+    min-height: 100dvh;
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+    body {
+        min-height: max(884px, 100dvh);
+    }
+}

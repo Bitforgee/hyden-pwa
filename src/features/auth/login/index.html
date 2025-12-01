@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <meta name="apple-mobile-web-app-capable" content="true" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Login - Hyden</title>
+
+
+    <link rel="stylesheet" href="/src/shared/styles/main.css" />
+    <link rel="stylesheet" href="/src/shared/styles/fonts.css" />
+    <link rel="stylesheet" href="./login.css" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display overflow-x-hidden">
+    <div class="relative w-full min-h-dvh flex flex-col bg-background-light dark:bg-background-dark">
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col justify-center items-center w-full px-3 py-4 sm:px-4 sm:py-6 md:py-8">
+            <div class="w-full max-w-sm">
+                <!-- Logo -->
+                <div class="flex justify-center mb-8 sm:mb-12">
+                    <img src="/logo_hyden.png" alt="Hyden Logo" class="h-32 sm:h-40 md:h-48 w-auto" />
+                </div>
+
+                <!-- Login Form -->
+                <form class="login-form space-y-5 sm:space-y-6">
+                    <!-- Email Input -->
+                    <div class="form-group">
+                        <label for="email" class="block text-sm font-semibold text-deep-green dark:text-white mb-2">
+                            Email
+                        </label>
+                        <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required
+                            class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-600 focus:border-deep-green focus:outline-none transition-colors bg-white dark:bg-gray-800 text-deep-green dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-base" />
+                        <span class="error-message text-red-500 text-xs mt-1 hidden"></span>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="form-group">
+                        <label for="password" class="block text-sm font-semibold text-deep-green dark:text-white mb-2">
+                            Senha
+                        </label>
+                        <div class="relative">
+                            <input type="password" id="password" name="password" placeholder="••••••••" required
+                                class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-600 focus:border-deep-green focus:outline-none transition-colors bg-white dark:bg-gray-800 text-deep-green dark:text-white placeholder-gray-400 dark:placeholder-gray-500 pr-10 text-base" />
+                            <button type="button" id="togglePassword"
+                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-soft-green hover:text-deep-green transition-colors"
+                                aria-label="Mostrar/ocultar senha">
+                                <span class="material-symbols-outlined text-xl">visibility</span>
+                            </button>
+                        </div>
+                        <span class="error-message text-red-500 text-xs mt-1 hidden"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button onclick="Logar()"
+                        class="w-full mt-8 sm:mt-10 cursor-pointer flex items-center justify-center overflow-hidden rounded-xl h-14 sm:h-16 px-6 bg-deep-green text-white font-bold leading-normal tracking-wide hover:bg-opacity-90 active:bg-opacity-75 transition-all duration-200 text-lg sm:text-xl">
+                        <span>Entrar</span>
+                    </button>
+                </form>
+
+                <!-- Forgot Password Link -->
+                <div class="text-center mt-6">
+                    <a href="/src/features/auth/recovery/forgot_password.html"
+                        class="text-medium-green dark:text-green-400 text-sm font-semibold hover:underline transition-all">
+                        Esqueceu a senha?
+                    </a>
+                </div>
+
+                <!-- Sign Up Link -->
+                <div class="text-center mt-8 sm:mt-10">
+                    <p class="text-soft-green dark:text-gray-300 text-sm">
+                        Não tem uma conta?
+                        <a href="/src/features/auth/register/create_account.html" class="text-medium-green dark:text-green-400 font-semibold hover:underline">
+                            Cadastre-se
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="./login.js"></script>
+
+    <!-- Toast Notification - Mobile First -->
+    <div id="toast" class="fixed inset-x-3 bottom-4 sm:inset-x-auto sm:right-4 sm:max-w-sm px-4 py-4 sm:py-3 rounded-xl shadow-lg text-white font-medium transition-all duration-300 transform translate-y-40 opacity-0 pointer-events-none z-50"
+        role="alert" aria-live="polite" aria-atomic="true">
+        <div class="flex items-start gap-3">
+            <span id="toastIcon" class="material-symbols-outlined flex-shrink-0 text-2xl sm:text-xl mt-0.5"></span>
+            <div class="flex-1 min-w-0">
+                <p id="toastTitle" class="font-semibold text-base sm:text-sm leading-tight"></p>
+                <p id="toastMessage" class="text-sm sm:text-xs opacity-90 leading-tight mt-1"></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

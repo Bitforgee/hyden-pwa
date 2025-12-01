@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html class="light" lang="pt">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Hyden - Home</title>
+    <link href="/src/shared/styles/main.css" rel="stylesheet">
+    <link href="./home.css" rel="stylesheet">
+    <link href="/src/shared/styles/fonts.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-lexend text-gray-800 dark:text-gray-200 overflow-x-hidden">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <h1 id="welcomeMessage" class="text-gray-800 dark:text-gray-200 text-xl sm:text-2xl font-bold leading-tight tracking-[-0.015em] flex-1">Olá, Marina</h1>
+                <div class="flex items-center justify-end gap-3 sm:gap-4">
+                    <!-- Logout Button (Styled) -->
+                    <button id="logoutBtn" class="group flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-400 hover:text-red-500 hover:border-red-200 dark:hover:border-red-900/50 hover:bg-red-50/50 dark:hover:bg-red-900/10 shadow-sm hover:shadow-md transition-all duration-300 active:scale-95" aria-label="Sair da conta">
+                        <span class="material-symbols-outlined text-[20px] sm:text-[24px] group-hover:-translate-x-0.5 transition-transform duration-300">logout</span>
+                    </button>
+
+                    <!-- Profile Link -->
+                    <a id="userAvatar" href="../profile/index.html" class="flex items-center justify-center bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 sm:size-12 cursor-pointer hover:opacity-80 transition-opacity ring-2 ring-offset-2 ring-medium-green dark:ring-offset-background-dark block text-white text-xl font-bold bg-medium-green/60"
+                        role="img" aria-label="Foto de perfil">
+                        <span id="userAvatarFallback" class="hidden"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-28 min-h-screen">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            
+            <!-- My Plants Section -->
+            <section>
+                <div class="flex items-center justify-between mb-4 sm:mb-6">
+                    <h2 class="text-gray-800 dark:text-gray-200 text-lg sm:text-xl font-bold leading-tight tracking-[-0.015em]">
+                        Minhas Plantas
+                    </h2>
+                    <a href="../../plants/list/index.html" class="text-medium-green hover:text-opacity-80 font-medium text-sm sm:text-base">Ver todas</a>
+                </div>
+                
+                <!-- Horizontal Scroll Container -->
+                <div class="flex overflow-x-auto pb-4 -mx-4 sm:-mx-0 px-4 sm:px-0 gap-4 sm:gap-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] touch-pan-x">
+                    
+                    <!-- Card 1 -->
+                    <div class="flex-none w-[160px] sm:w-[200px] h-full">
+                        <div class="flex flex-col h-full rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 p-4 group cursor-pointer">
+                            <div class="w-full flex justify-between items-start mb-4">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-center bg-no-repeat bg-contain group-hover:scale-110 transition-transform duration-300"
+                                    role="img" aria-label="Monstera"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPCvl3UPlG0IW-YlBjMhVvz9exsviXfxwJSRJTv7TMt9jLzRJ9lhzHi2n7lLj17ANKsVfDO8p3tcl1uDZqjbsZaJ6D_WruUQiQh-dvDKy4cgNkHe_auNCwo-3S9FmtfVH5GkzNADcB1zD7wd3sBKvxLKEPuJMY62o_k0T7ceO2UBYHKnM8u2yYpXxS5cgdK8NVHPO4gAHR-etQwgFzH-pZqr0RKoxmlc1erq8ufjmSn2dOl7Daqut28nq7G10sSe9sgvhAIpjCq-o");'>
+                                </div>
+                                <div class="size-3 rounded-full bg-status-ok mt-1 ring-2 ring-white dark:ring-gray-800"></div>
+                            </div>
+                            <div class="flex flex-col flex-1 justify-end gap-1">
+                                <p class="text-gray-800 dark:text-gray-200 text-base sm:text-lg font-medium leading-normal truncate">Monstera</p>
+                                <p class="text-gray-600 dark:text-gray-400 text-xl sm:text-2xl font-bold leading-normal">75%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="flex-none w-[160px] sm:w-[200px] h-full">
+                        <div class="flex flex-col h-full rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 p-4 group cursor-pointer">
+                            <div class="w-full flex justify-between items-start mb-4">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-center bg-no-repeat bg-contain group-hover:scale-110 transition-transform duration-300"
+                                    role="img" aria-label="Sansevieria"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAyk6nROp8AsHa2sMTwrLSXfozxE2N1dqkaPj-YsUaUR7oUAVlZL4911l5i8H7YWhTr7fxXdn1fYlpGqZPlU8a258MlPTgcto855vaEbtUxLQCJ4v-guR97D0hEf_JoJHfkyJllJXhO1HvZgm9aTc0MGKXsRX2W0CXHx6oZ2j39JYMxCuBcsz-KIBpR1DIvGOAIHttv5_CUm8oo71RSieKet87MWm06MtpYYjTiP57a_56FVHGaNsa8k_5SPaBaTuJ-y54V5u2ux6I");'>
+                                </div>
+                                <div class="size-3 rounded-full bg-status-warning mt-1 ring-2 ring-white dark:ring-gray-800"></div>
+                            </div>
+                            <div class="flex flex-col flex-1 justify-end gap-1">
+                                <p class="text-gray-800 dark:text-gray-200 text-base sm:text-lg font-medium leading-normal truncate">Sansevieria</p>
+                                <p class="text-gray-600 dark:text-gray-400 text-xl sm:text-2xl font-bold leading-normal">45%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="flex-none w-[160px] sm:w-[200px] h-full">
+                        <div class="flex flex-col h-full rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 p-4 group cursor-pointer">
+                            <div class="w-full flex justify-between items-start mb-4">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-center bg-no-repeat bg-contain group-hover:scale-110 transition-transform duration-300"
+                                    role="img" aria-label="Orquídea"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB1LB43DTLa72kJM06QilgPbLXCeISn5rqna8eTqWuiHr7ubITs25YW-x0Kw0hNeP79BWK7uG_HCH7DDMzE1VZH_RJUQ_MULLMEVzWyB7l8zXLItUS8hNr35f3dj2SQjMZgOZJgap2RkIc6V4VtbUbd4mVrGhjiWP2A9vRPHMB3NyhmqtseE5y-vMsVIT3QKHwLqs6GDJQmLSoT9QYYbx7AI6JBVR3NXv0vj9GMmuspOdJ6yTaC-3UsFGCoifQCTJs5U6nyj3rD-RE");'>
+                                </div>
+                                <div class="size-3 rounded-full bg-status-critical mt-1 ring-2 ring-white dark:ring-gray-800"></div>
+                            </div>
+                            <div class="flex flex-col flex-1 justify-end gap-1">
+                                <p class="text-gray-800 dark:text-gray-200 text-base sm:text-lg font-medium leading-normal truncate">Orquídea</p>
+                                <p class="text-gray-600 dark:text-gray-400 text-xl sm:text-2xl font-bold leading-normal">25%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Spacer for padding end -->
+                    <div class="w-px flex-none"></div>
+                </div>
+            </section>
+
+            <!-- Featured Plant Section -->
+            <section>
+                <h2 class="text-gray-800 dark:text-gray-200 text-lg sm:text-xl font-bold leading-tight tracking-[-0.015em] mb-4 sm:mb-6">
+                    Planta em Destaque
+                </h2>
+                
+                <div class="flex flex-col md:flex-row items-stretch justify-start rounded-xl shadow-sm hover:shadow-md transition-shadow bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 overflow-hidden group">
+                    <!-- Image -->
+                    <div class="w-full md:w-1/2 lg:w-2/5 h-48 sm:h-64 md:h-auto bg-center bg-no-repeat bg-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                        role="img" aria-label="Close-up de Monstera Deliciosa"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBsZsCRUOswTxGmhbFj2qwoA2F1ZqfTkY9oDRHC4eighkleicKfSXecQSbKNyi7V5lssQQp_OMM-4JLtUuQquQj_CVFYYjedFCKeZbd_FfSaEjOr1aIEsGkg_YmkMUUnMTh7hV4fO2O6VUpyYCt_e_5-p1pnx4uZ6S0aWInHu7778DKs1l6sE60nqFkrl4Bl_fN7WX5sBmPlzj-Ov9ydx2Z-P190-QsZghuQiwwop0veovaz7zih4JFzneDqudxZzlhuCkdaAhtYUM");'>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="w-full md:w-1/2 lg:w-3/5 flex flex-col justify-center p-6 sm:p-8 gap-4 sm:gap-6 relative z-10 bg-white dark:bg-gray-800">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-gray-800 dark:text-gray-200 text-xl sm:text-2xl font-bold leading-tight">
+                                Monstera Deliciosa
+                            </h3>
+                            <button class="text-gray-400 hover:text-red-500 transition-colors focus:outline-none">
+                                <span class="material-symbols-outlined text-3xl">favorite</span>
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="flex items-center gap-2 bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-full border border-green-100 dark:border-green-800">
+                                    <div class="size-2.5 rounded-full bg-status-ok animate-pulse"></div>
+                                    <span class="text-green-700 dark:text-green-300 text-sm font-semibold">Saudável</span>
+                                </div>
+                                <span class="text-gray-400 dark:text-gray-600 text-sm">•</span>
+                                <p class="text-gray-600 dark:text-gray-400 text-base font-medium">75% Hidratada</p>
+                            </div>
+                            
+                            <p class="text-gray-600 dark:text-gray-400 text-sm sm:text-base font-normal leading-relaxed">
+                                Sua planta está com excelentes níveis de umidade e nutrientes. Continue com o ciclo de rega atual para manter este crescimento vigoroso.
+                            </p>
+                        </div>
+                        
+                        <button class="flex w-full sm:w-auto mt-2 cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-8 bg-medium-green hover:bg-primary transition-colors text-white text-base font-bold shadow-lg hover:shadow-xl active:scale-95 transform duration-100">
+                            <span>Ver detalhes completos</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 h-20 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 z-40 pb-safe">
+        <div class="max-w-md mx-auto h-full flex justify-around items-center px-6">
+            <a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400 hover:text-medium-green transition-colors w-20 group"
+                href="../alerts/index.html">
+                <span class="material-symbols-outlined text-3xl group-hover:-translate-y-1 transition-transform duration-300">notifications</span>
+                <span class="text-xs font-medium">Alertas</span>
+            </a>
+            
+            <a class="-mt-12 flex flex-col items-center justify-center group relative" href="../../vase/new/index.html">
+                <div class="absolute -inset-3 bg-background-light dark:bg-background-dark rounded-full opacity-100"></div>
+                <div class="relative flex items-center justify-center size-16 bg-medium-green rounded-full shadow-lg shadow-medium-green/30 group-hover:shadow-xl group-hover:scale-105 group-active:scale-95 transition-all duration-300 ring-4 ring-background-light dark:ring-background-dark">
+                    <span class="material-symbols-outlined text-4xl text-white">add</span>
+                </div>
+            </a>
+            
+            <a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400 hover:text-medium-green transition-colors w-20 group"
+                href="../history/index.html">
+                <span class="material-symbols-outlined text-3xl group-hover:-translate-y-1 transition-transform duration-300">history</span>
+                <span class="text-xs font-medium">Histórico</span>
+            </a>
+        </div>
+    </nav>
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity opacity-0" id="modalBackdrop"></div>
+        
+        <!-- Modal Content -->
+        <div class="flex items-center justify-center min-h-screen px-4 py-6">
+            <div class="relative w-full max-w-sm bg-white dark:bg-gray-800 rounded-2xl shadow-2xl transform transition-all scale-95 opacity-0" id="modalPanel">
+                <div class="p-6 text-center space-y-6">
+                    <!-- Icon -->
+                    <div class="mx-auto flex items-center justify-center w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 mb-4">
+                        <span class="material-symbols-outlined text-3xl text-red-500">logout</span>
+                    </div>
+                    
+                    <!-- Text -->
+                    <div class="space-y-2">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Já vai embora?</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">Você precisará fazer login novamente para acessar suas plantas.</p>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button id="cancelLogoutBtn" class="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors focus:outline-none active:scale-95">
+                            Cancelar
+                        </button>
+                        <button id="confirmLogoutBtn" class="px-4 py-3 rounded-xl bg-red-500 hover:bg-red-600 text-white font-semibold shadow-lg shadow-red-500/30 transition-all focus:outline-none active:scale-95">
+                            Sair
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./home.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Hyden - Perfil</title>
+    <link href="/src/shared/styles/main.css" rel="stylesheet">
+    <link href="/src/shared/styles/fonts.css" rel="stylesheet">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .fade-in-up {
+            animation: fadeIn 0.4s ease-out forwards;
+            opacity: 0;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        .animate-scale-up {
+            animation: scaleUp 0.3s ease-out;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-lexend text-gray-800 dark:text-gray-200 overflow-x-hidden min-h-screen flex flex-col">
+    <!-- Top App Bar -->
+    <header class="fixed top-0 left-0 right-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Back Button -->
+            <a href="../home/index.html" class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-400 -ml-2">
+                <span class="material-symbols-outlined text-2xl">arrow_back</span>
+            </a>
+
+            <!-- Title -->
+            <h1 class="flex-1 text-center text-xl sm:text-2xl font-bold leading-tight tracking-[-0.015em] text-deep-green dark:text-gray-100">
+                Perfil
+            </h1>
+
+            <!-- Placeholder for alignment -->
+            <div class="size-10 -mr-2"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 pt-24 pb-8 w-full max-w-lg mx-auto px-4 sm:px-6 lg:px-8 flex flex-col">
+        
+        <!-- Profile Header -->
+        <div class="flex w-full flex-col items-center gap-6 py-6 fade-in-up" style="animation-delay: 0.1s;">
+            <div class="relative group cursor-pointer">
+                <div id="profileAvatar" class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 border-4 border-white dark:border-gray-800 shadow-lg flex items-center justify-center text-5xl font-bold text-white"
+                    role="img" aria-label="Foto de perfil"
+                    style="background-color: #4ade80;">
+                </div>
+                <button type="button" id="uploadPhotoBtn" class="absolute bottom-0 right-0 flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-4 border-white dark:border-gray-800 bg-medium-green hover:bg-deep-green transition-colors text-white shadow-md group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-xl">photo_camera</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Form Fields -->
+        <form class="flex flex-col gap-5 sm:gap-6 py-4 flex-1">
+            <label class="flex flex-col w-full gap-2 fade-in-up" style="animation-delay: 0.2s;">
+                <span class="text-deep-green dark:text-gray-300 text-base font-semibold leading-normal">Nome</span>
+                <input type="text" id="nameInput"
+                    class="w-full px-4 py-3.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-medium-green focus:border-transparent transition-all text-base"
+                    placeholder="Digite seu nome" />
+            </label>
+
+            <label class="flex flex-col w-full gap-2 fade-in-up" style="animation-delay: 0.3s;">
+                <span class="text-deep-green dark:text-gray-300 text-base font-semibold leading-normal">Sobrenome</span>
+                <input type="text" id="surnameInput"
+                    class="w-full px-4 py-3.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-medium-green focus:border-transparent transition-all text-base"
+                    placeholder="Digite seu sobrenome" />
+            </label>
+
+            <label class="flex flex-col w-full gap-2 fade-in-up" style="animation-delay: 0.4s;">
+                <span class="text-deep-green dark:text-gray-300 text-base font-semibold leading-normal">E-mail</span>
+                <input type="email" id="emailInput"
+                    class="w-full px-4 py-3.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-medium-green focus:border-transparent transition-all text-base"
+                    placeholder="Digite seu e-mail" disabled />
+            </label>
+        </form>
+
+        <!-- Action Button -->
+        <div class="mt-auto pt-8 pb-4 fade-in-up" style="animation-delay: 0.5s;">
+            <button type="button" id="saveBtn"
+                class="w-full flex items-center justify-center rounded-xl h-14 px-6 bg-medium-green hover:bg-deep-green text-white text-base sm:text-lg font-bold leading-normal tracking-wide shadow-lg hover:shadow-xl active:scale-95 transform transition-all duration-200">
+                <span>Salvar alterações</span>
+            </button>
+        </div>
+    </main>
+
+    <script type="module" src="./profile.js"></script>
+
+<!-- Toast Notification - Mobile First -->
+<div id="toast" class="fixed inset-x-3 bottom-4 sm:inset-x-auto sm:right-4 sm:max-w-sm px-4 py-4 sm:py-3 rounded-xl shadow-lg text-white font-medium transition-all duration-300 transform translate-y-40 opacity-0 pointer-events-none z-50"
+    role="alert" aria-live="polite" aria-atomic="true">
+    <div class="flex items-start gap-3">
+        <span id="toastIcon" class="material-symbols-outlined flex-shrink-0 text-2xl sm:text-xl mt-0.5"></span>
+        <div class="flex-1 min-w-0">
+            <p id="toastTitle" class="font-semibold text-base sm:text-sm leading-tight"></p>
+            <p id="toastMessage" class="text-sm sm:text-xs opacity-90 leading-tight mt-1"></p>
+        </div>
+    </div>
+</div>

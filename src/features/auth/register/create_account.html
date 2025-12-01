@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <meta name="apple-mobile-web-app-capable" content="true" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Criar Conta - Hyden</title>
+
+
+    <link rel="stylesheet" href="/src/shared/styles/main.css" />
+    <link rel="stylesheet" href="/src/shared/styles/fonts.css" />
+    <link rel="stylesheet" href="./create-account.css" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display overflow-x-hidden">
+    <div class="relative w-full min-h-dvh flex flex-col bg-background-light dark:bg-background-dark">
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col justify-between items-center w-full px-3 pt-10 pb-2 sm:px-4 sm:pt-14 sm:pb-4">
+            <div class="w-full max-w-sm">
+                <!-- Title -->
+                <h1 class="text-deep-green dark:text-white text-2xl sm:text-3xl font-bold mb-8 sm:mb-10">
+                    Criar Conta
+                </h1>
+
+                <!-- Form Fields -->
+                <div class="space-y-6">
+
+                    <!-- First Name -->
+                    <div class="space-y-2">
+                        <label for="firstName" class="text-deep-green dark:text-white text-base font-bold">Nome</label>
+                        <input type="text" id="firstName" placeholder="Digite seu nome"
+                            class="form-input w-full px-4 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-600 focus:border-deep-green focus:outline-none transition-colors bg-white dark:bg-gray-800 text-deep-green dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-base font-medium" />
+                        <span id="firstNameError" class="text-red-500 text-xs hidden"></span>
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="space-y-2">
+                        <label for="lastName"
+                            class="text-deep-green dark:text-white text-base font-bold">Sobrenome</label>
+                        <input type="text" id="lastName" placeholder="Digite seu sobrenome"
+                            class="form-input w-full px-4 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-600 focus:border-deep-green focus:outline-none transition-colors bg-white dark:bg-gray-800 text-deep-green dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-base font-medium" />
+                        <span id="lastNameError" class="text-red-500 text-xs hidden"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="space-y-2">
+                        <label for="email" class="text-deep-green dark:text-white text-base font-bold">E-mail</label>
+                        <input type="email" id="email" placeholder="Digite seu e-mail"
+                            class="form-input w-full px-4 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-600 focus:border-deep-green focus:outline-none transition-colors bg-white dark:bg-gray-800 text-deep-green dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-base font-medium" />
+                        <span id="emailError" class="text-red-500 text-xs hidden"></span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Bottom Buttons -->
+            <div class="w-full max-w-sm mt-8">
+                <!-- Next Button -->
+                <button type="button" id="nextBtn" onclick="handleNextClick()"
+                    class="w-full cursor-pointer flex items-center justify-center overflow-hidden rounded-xl h-14 sm:h-16 px-6 bg-deep-green text-white font-bold leading-normal tracking-wide hover:bg-opacity-90 active:bg-opacity-75 transition-all duration-200 text-base sm:text-lg mb-6">
+                    <span>Próximo</span>
+                </button>
+
+                <!-- Login Link -->
+                <p class="text-center text-sm text-soft-green dark:text-gray-400 mt-4">
+                    Já tem uma conta?
+                    <a href="/src/features/auth/login/index.html"
+                        class="text-deep-green dark:text-green-400 font-semibold hover:underline transition-all">
+                        Acesse aqui
+                    </a>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="./create-account.js"></script>
+
+    <!-- Toast Notification - Mobile First -->
+    <div id="toast" class="fixed inset-x-3 bottom-4 sm:inset-x-auto sm:right-4 sm:max-w-sm px-4 py-4 sm:py-3 rounded-xl shadow-lg text-white font-medium transition-all duration-300 transform translate-y-40 opacity-0 pointer-events-none z-50"
+        role="alert" aria-live="polite" aria-atomic="true">
+        <div class="flex items-start gap-3">
+            <span id="toastIcon" class="material-symbols-outlined flex-shrink-0 text-2xl sm:text-xl mt-0.5"></span>
+            <div class="flex-1 min-w-0">
+                <p id="toastTitle" class="font-semibold text-base sm:text-sm leading-tight"></p>
+                <p id="toastMessage" class="text-sm sm:text-xs opacity-90 leading-tight mt-1"></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

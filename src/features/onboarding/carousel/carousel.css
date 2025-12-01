@@ -1,0 +1,153 @@
+/* Material Symbols Font */
+.material-symbols-outlined {
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+}
+
+/* ===== BASE / MOBILE STYLES (320px - 640px) ===== */
+body {
+    min-height: 100dvh;
+}
+
+/* Carousel Container */
+.carousel-container {
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+    cursor: grab;
+    width: 100%;
+}
+
+.carousel-container:active {
+    cursor: grabbing;
+}
+
+/* Carousel Wrapper */
+.carousel-wrapper {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+}
+
+/* Carousel Slide */
+.carousel-slide {
+    min-width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+}
+
+/* Carousel Image Container */
+.carousel-image {
+    width: 100%;
+    height: 240px;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    border-radius: 1rem;
+}
+
+/* Carousel Title */
+.carousel-title {
+    color: #081715;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    letter-spacing: -0.01em;
+}
+
+/* Carousel Description */
+.carousel-description {
+    color: #7C8E80;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+    padding: 0;
+}
+
+/* Dark Mode Variants */
+.dark .carousel-title {
+    color: #ffffff;
+}
+
+.dark .carousel-description {
+    color: #c4d0ca;
+}
+
+/* Dot Navigation - Base Styles */
+.dot {
+    transition: all 0.3s ease;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+}
+
+.dot.active {
+    background-color: #2D4A35;
+    width: 1.5rem;
+}
+
+.dot.inactive {
+    background-color: rgba(124, 142, 128, 0.5);
+}
+
+.dark .dot.inactive {
+    background-color: rgba(124, 142, 128, 0.3);
+}
+
+/* ===== TABLET SMALL (640px - 768px) ===== */
+@media (min-width: 640px) {
+    .carousel-image {
+        height: 300px;
+    }
+
+    .carousel-title {
+        font-size: 1.75rem;
+    }
+
+    .carousel-description {
+        font-size: 0.9375rem;
+    }
+}
+
+/* ===== TABLET MEDIUM (768px - 1024px) ===== */
+@media (min-width: 768px) {
+    body {
+        min-height: max(884px, 100dvh);
+    }
+
+    .carousel-image {
+        height: 360px;
+    }
+
+    .carousel-title {
+        font-size: 2rem;
+    }
+
+    .carousel-description {
+        font-size: 1rem;
+    }
+}
+
+/* ===== TABLET LARGE / DESKTOP (1024px+) ===== */
+@media (min-width: 1024px) {
+    .carousel-image {
+        height: 420px;
+    }
+
+    .carousel-title {
+        font-size: 2.25rem;
+    }
+
+    .carousel-description {
+        font-size: 1.0625rem;
+    }
+}

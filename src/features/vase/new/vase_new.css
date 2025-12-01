@@ -1,0 +1,67 @@
+/* Vase New Page Styles */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+/* Option Button Styles */
+.vase-option-btn {
+  @apply flex flex-col items-center gap-4 p-6 sm:p-8 rounded-2xl border-2 border-transparent transition-all duration-300 cursor-pointer relative overflow-hidden;
+}
+
+.vase-option-btn:hover {
+  @apply border-medium-green/30 dark:border-medium-green/50 bg-medium-green/5 dark:bg-medium-green/10;
+}
+
+.vase-option-btn:active {
+  transform: scale(0.98);
+}
+
+.vase-option-btn__icon {
+  @apply flex size-16 sm:size-20 items-center justify-center rounded-2xl bg-medium-green/15 dark:bg-medium-green/25 transition-colors;
+}
+
+.vase-option-btn:hover .vase-option-btn__icon {
+  @apply bg-medium-green/25 dark:bg-medium-green/35;
+}
+
+.vase-option-btn__icon-symbol {
+  font-family: 'Material Symbols Outlined';
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.vase-option-btn__icon-symbol {
+  @apply text-5xl sm:text-6xl text-deep-green dark:text-medium-green;
+}
+
+.vase-option-btn__content {
+  @apply flex flex-col items-center gap-2 text-center;
+}
+
+.vase-option-btn__title {
+  @apply text-lg sm:text-xl font-bold text-deep-green dark:text-gray-100;
+}
+
+.vase-option-btn__description {
+  @apply text-sm sm:text-base text-gray-600 dark:text-gray-400;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .vase-option-btn {
+    min-height: 120px;
+  }
+}

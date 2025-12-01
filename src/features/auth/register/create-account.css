@@ -1,0 +1,19 @@
+/* Mobile-first base styles */
+body {
+    min-height: 100dvh;
+}
+
+.form-input {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+}
+
+.form-input:focus {
+    box-shadow: 0 0 0 3px rgba(45, 74, 53, 0.1);
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+    body {
+        min-height: max(884px, 100dvh);
+    }
+}

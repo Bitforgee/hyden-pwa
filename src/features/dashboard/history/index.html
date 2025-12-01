@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Hyden - Histórico</title>
+    <link href="/src/shared/styles/main.css" rel="stylesheet">
+    <link href="/src/shared/styles/fonts.css" rel="stylesheet">
+    <style>
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .history-item {
+            animation: slideIn 0.3s ease-out forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-lexend text-gray-800 dark:text-gray-200 overflow-x-hidden min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Back Button -->
+            <a href="../home/index.html" class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-400 -ml-2">
+                <span class="material-symbols-outlined text-2xl">arrow_back</span>
+            </a>
+
+            <!-- Title -->
+            <h1 class="flex-1 text-center text-xl sm:text-2xl font-bold leading-tight tracking-[-0.015em] text-deep-green dark:text-gray-100">
+                Histórico
+            </h1>
+
+            <!-- Placeholder for alignment -->
+            <div class="size-10 -mr-2"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 pt-24 pb-8 w-full max-w-lg mx-auto px-4 sm:px-6 lg:px-8 flex flex-col">
+        
+        <!-- Period Filter -->
+        <div class="flex justify-center w-full mb-6">
+            <div class="flex w-full items-center justify-between bg-gray-100 dark:bg-gray-800 p-1 rounded-full gap-1">
+                <label class="flex-1 cursor-pointer">
+                    <input type="radio" name="period" value="2days" checked class="peer sr-only">
+                    <div class="w-full py-2 px-2 text-center text-xs sm:text-sm font-medium rounded-full text-gray-500 dark:text-gray-400 peer-checked:bg-white dark:peer-checked:bg-gray-700 peer-checked:text-medium-green dark:peer-checked:text-green-400 peer-checked:shadow-sm transition-all">
+                        2 dias
+                    </div>
+                </label>
+                <label class="flex-1 cursor-pointer">
+                    <input type="radio" name="period" value="15days" class="peer sr-only">
+                    <div class="w-full py-2 px-2 text-center text-xs sm:text-sm font-medium rounded-full text-gray-500 dark:text-gray-400 peer-checked:bg-white dark:peer-checked:bg-gray-700 peer-checked:text-medium-green dark:peer-checked:text-green-400 peer-checked:shadow-sm transition-all">
+                        15 dias
+                    </div>
+                </label>
+                <label class="flex-1 cursor-pointer">
+                    <input type="radio" name="period" value="30days" class="peer sr-only">
+                    <div class="w-full py-2 px-2 text-center text-xs sm:text-sm font-medium rounded-full text-gray-500 dark:text-gray-400 peer-checked:bg-white dark:peer-checked:bg-gray-700 peer-checked:text-medium-green dark:peer-checked:text-green-400 peer-checked:shadow-sm transition-all">
+                        30 dias
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Timeline Container -->
+        <div class="flex flex-col gap-6">
+            
+            <!-- Today Section -->
+            <section class="flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                    <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Hoje</h2>
+                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-700"></div>
+                </div>
+                
+                <div class="flex flex-col gap-3">
+                    <!-- History Item -->
+                    <div class="history-item flex items-center gap-4 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700" style="animation-delay: 0.1s;">
+                        <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400">
+                            <span class="material-symbols-outlined text-xl">water_drop</span>
+                        </div>
+                        <div class="flex flex-col justify-center flex-1">
+                            <p class="text-gray-800 dark:text-gray-100 text-base font-medium leading-tight">Hortelã — Vaso 01</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal mt-0.5">16/02/2025 — 14:30</p>
+                        </div>
+                    </div>
+
+                    <!-- History Item -->
+                    <div class="history-item flex items-center gap-4 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700" style="animation-delay: 0.2s;">
+                        <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400">
+                            <span class="material-symbols-outlined text-xl">water_drop</span>
+                        </div>
+                        <div class="flex flex-col justify-center flex-1">
+                            <p class="text-gray-800 dark:text-gray-100 text-base font-medium leading-tight">Manjericão — Vaso 03</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal mt-0.5">16/02/2025 — 09:45</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Yesterday Section -->
+            <section class="flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                    <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Ontem</h2>
+                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-700"></div>
+                </div>
+                
+                <div class="flex flex-col gap-3">
+                    <!-- History Item -->
+                    <div class="history-item flex items-center gap-4 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700" style="animation-delay: 0.3s;">
+                        <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400">
+                            <span class="material-symbols-outlined text-xl">water_drop</span>
+                        </div>
+                        <div class="flex flex-col justify-center flex-1">
+                            <p class="text-gray-800 dark:text-gray-100 text-base font-medium leading-tight">Suculenta — Vaso 02</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal mt-0.5">15/02/2025 — 18:00</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Older Section -->
+            <section class="flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                    <h2 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">14/02/2025</h2>
+                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-700"></div>
+                </div>
+                
+                <div class="flex flex-col gap-3">
+                    <!-- History Item -->
+                    <div class="history-item flex items-center gap-4 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700" style="animation-delay: 0.4s;">
+                        <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400">
+                            <span class="material-symbols-outlined text-xl">water_drop</span>
+                        </div>
+                        <div class="flex flex-col justify-center flex-1">
+                            <p class="text-gray-800 dark:text-gray-100 text-base font-medium leading-tight">Hortelã — Vaso 01</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal mt-0.5">14/02/2025 — 14:30</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <script type="module" src="./history.js"></script>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Escanear QR Code - Hyden</title>
+    <link href="/src/shared/styles/main.css" rel="stylesheet">
+    <link href="/src/shared/styles/fonts.css" rel="stylesheet">
+    <link href="./scanner.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-lexend text-gray-800 dark:text-gray-200 overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header
+        class="fixed top-0 left-0 right-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="../index.html"
+                class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-400 -ml-2">
+                <span class="material-symbols-outlined text-2xl">arrow_back</span>
+            </a>
+            <h1
+                class="flex-1 text-center text-xl sm:text-2xl font-bold leading-tight tracking-[-0.015em] text-deep-green dark:text-gray-100">
+                Escanear QR</h1>
+            <div class="size-10"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main
+        class="flex-1 pt-24 pb-12 w-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
+        <div class="w-full max-w-lg mx-auto flex flex-col gap-6">
+
+            <!-- Step 1: Decode QR (Loading) -->
+            <div id="step-decode" class="scanner-step active">
+                <div class="flex flex-col items-center gap-4">
+                    <div
+                        class="w-16 h-16 rounded-full bg-medium-green/20 dark:bg-medium-green/30 flex items-center justify-center animate-pulse">
+                        <span class="material-symbols-outlined text-medium-green text-2xl">qr_code_scanner</span>
+                    </div>
+                    <p class="text-center text-gray-700 dark:text-gray-300">Processando QR Code...</p>
+                    <canvas id="decode-canvas" class="hidden"></canvas>
+                </div>
+            </div>
+
+            <!-- Step 2: Validation Error -->
+            <div id="step-error" class="scanner-step hidden">
+                <div class="flex flex-col gap-6">
+                    <div
+                        class="p-4 rounded-lg bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 flex gap-3">
+                        <span
+                            class="material-symbols-outlined text-red-600 dark:text-red-400 flex-shrink-0">error</span>
+                        <div>
+                            <p class="font-semibold text-red-900 dark:text-red-200">QR Code inválido</p>
+                            <p id="error-message" class="text-sm text-red-800 dark:text-red-300 mt-1"></p>
+                        </div>
+                    </div>
+                    <button id="try-again-btn"
+                        class="px-6 py-3 rounded-lg bg-deep-green text-white font-semibold hover:bg-medium-green transition-colors w-full">
+                        Tentar Novamente
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Confirmation -->
+            <div id="step-confirm" class="scanner-step hidden">
+                <div class="flex flex-col gap-6">
+                    <div
+                        class="p-4 sm:p-6 rounded-2xl bg-medium-green/10 dark:bg-medium-green/20 border border-medium-green/30 dark:border-medium-green/40">
+                        <div class="flex gap-3 items-start">
+                            <span
+                                class="material-symbols-outlined text-medium-green text-2xl flex-shrink-0">verified_user</span>
+                            <div>
+                                <p class="font-semibold text-deep-green dark:text-gray-100">QR Code lido com sucesso!
+                                </p>
+                                <p class="text-sm text-gray-700 dark:text-gray-300 mt-2">Confirme o ID do dispositivo
+                                    antes de prosseguir.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-4 sm:p-6 rounded-xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                        <div class="space-y-2">
+                            <div>
+                                <label class="text-xs font-semibold uppercase text-gray-600 dark:text-gray-400">Número
+                                    de Série</label>
+                                <p id="confirm-device-id"
+                                    class="mt-2 text-lg font-mono text-deep-green dark:text-medium-green break-all"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button id="cancel-btn"
+                            class="px-6 py-3 rounded-lg bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-semibold hover:bg-gray-400 dark:hover:bg-gray-600 transition-colors flex-1">
+                            Cancelar
+                        </button>
+                        <button id="confirm-btn"
+                            class="px-6 py-3 rounded-lg bg-deep-green text-white font-semibold hover:bg-medium-green transition-colors flex-1 flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined">check_circle</span>Confirmar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Setup Flow -->
+            <div id="step-setup" class="scanner-step hidden">
+                <div class="flex flex-col gap-6">
+                    <!-- Setup Progress -->
+                    <div id="setup-progress" class="flex items-center gap-2">
+                        <div class="flex-1 h-1 rounded-full bg-deep-green"></div>
+                        <span id="setup-step-count"
+                            class="text-sm font-semibold text-gray-600 dark:text-gray-400">1/4</span>
+                    </div>
+
+                    <!-- Setup Content -->
+                    <div id="setup-content" class="flex flex-col gap-6"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="./scanner.js"></script>
+</body>
+
+</html>

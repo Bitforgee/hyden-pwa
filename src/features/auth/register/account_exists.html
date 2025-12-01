@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <meta name="apple-mobile-web-app-capable" content="true" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>E-mail já cadastrado - Hyden</title>
+
+    <link rel="stylesheet" href="/src/shared/styles/main.css" />
+    <link rel="stylesheet" href="/src/shared/styles/fonts.css" />
+    <link rel="stylesheet" href="./account-exists.css" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display overflow-x-hidden">
+    <div class="relative w-full min-h-dvh flex flex-col bg-background-light dark:bg-background-dark">
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col justify-center items-center w-full px-3 py-4 sm:px-4 sm:py-6 md:py-8">
+            <div class="w-full max-w-sm text-center">
+                
+                <!-- Icon -->
+                <div class="flex justify-center mb-10">
+                    <div class="flex h-24 w-24 items-center justify-center rounded-full bg-medium-green/20 text-medium-green dark:bg-green-400/20 dark:text-green-400">
+                        <span class="material-symbols-outlined text-5xl">error</span>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-deep-green dark:text-white text-2xl sm:text-3xl font-bold mb-4">
+                    E-mail já cadastrado
+                </h1>
+
+                <!-- Description -->
+                <p class="text-soft-green dark:text-gray-300 text-base mb-24">
+                    Já existe uma conta cadastrada com este e-mail. Caso tenha esquecido sua senha, você pode recuperá-la.
+                </p>
+
+                <!-- Buttons -->
+                <div class="space-y-4">
+                    <!-- Forgot Password Button -->
+                    <button type="button" id="forgotPasswordBtn"
+                        class="w-full cursor-pointer flex items-center justify-center overflow-hidden rounded-xl h-14 px-6 bg-medium-green text-white font-bold hover:bg-opacity-90 transition-all duration-200 text-base">
+                        <span>Esqueci minha senha</span>
+                    </button>
+
+                    <!-- Back Button -->
+                    <button type="button" id="backBtn"
+                        class="w-full cursor-pointer flex items-center justify-center overflow-hidden rounded-xl h-14 px-6 bg-deep-green text-white font-bold hover:bg-opacity-90 transition-all duration-200 text-base">
+                        <span>Voltar</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="./account-exists.js"></script>
+
+    <!-- Toast Notification - Mobile First -->
+    <div id="toast" class="fixed inset-x-3 bottom-4 sm:inset-x-auto sm:right-4 sm:max-w-sm px-4 py-4 sm:py-3 rounded-xl shadow-lg text-white font-medium transition-all duration-300 transform translate-y-40 opacity-0 pointer-events-none z-50"
+        role="alert" aria-live="polite" aria-atomic="true">
+        <div class="flex items-start gap-3">
+            <span id="toastIcon" class="material-symbols-outlined flex-shrink-0 text-2xl sm:text-xl mt-0.5"></span>
+            <div class="flex-1 min-w-0">
+                <p id="toastTitle" class="font-semibold text-base sm:text-sm leading-tight"></p>
+                <p id="toastMessage" class="text-sm sm:text-xs opacity-90 leading-tight mt-1"></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Detalhes da Planta - Hyden</title>
+    <!-- Link local CSS -->
+    <link href="/src/shared/styles/main.css" rel="stylesheet">
+    <link href="/src/shared/styles/fonts.css" rel="stylesheet">
+</head>
+
+<!-- Use project fonts (Lexend) and Tailwind colors -->
+<body class="bg-background-light dark:bg-background-dark font-lexend text-gray-800 dark:text-gray-200 overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Back Button -->
+            <a href="../list/index.html" class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-400 -ml-2">
+                <span class="material-symbols-outlined text-2xl">arrow_back</span>
+            </a>
+
+            <!-- Title -->
+            <h1 class="flex-1 text-center text-xl sm:text-2xl font-bold leading-tight tracking-[-0.015em] text-deep-green dark:text-gray-100">Detalhes da Planta</h1>
+            
+            <!-- Placeholder for right icon/button -->
+            <div class="size-10"></div> 
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 pt-24 pb-8 w-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+        <div class="flex flex-col items-center gap-6 sm:gap-8 lg:gap-10 w-full max-w-lg mx-auto">
+            
+            <!-- Plant Image -->
+            <div class="h-48 w-48 sm:h-64 sm:w-64 overflow-hidden rounded-full border-4 border-medium-green/20 dark:border-medium-green/40 shadow-lg animate-fade-in"
+                style="animation-delay: 0.2s;">
+                <div class="h-full w-full bg-cover bg-center bg-no-repeat transition-transform duration-300 hover:scale-105"
+                    data-alt="A healthy green plant with broad leaves in a simple pot against a neutral background."
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVX5Ubh36FTUNH4HiFyp-e8yaSaTMHIiEqwKLyRQ5zpW40BhIBs9ntEId2HQ0U287tDDZxezLWts3hLXfpbrbJv6-TbojErS8WKXuOfd57eQ1_xu7n6jOHt3p3iBCQW0ZSJAloYM1LnIuY_C7TfNBXzKSof6pY9UON6LuoZhOLvP_5tpk6CDvOQgFkT2U0VHRAiU30YJmlxvLNugQkBZHy87WPMv3gf_yS72l8WBFdlzTH4uhyG2KCMsQgP3WDTvNGBpgJtFRoIb8");'>
+                </div>
+            </div>
+
+            <!-- Humidity Section -->
+            <div class="flex flex-col items-center gap-2 sm:gap-3 lg:gap-4 w-full animate-fade-in" style="animation-delay: 0.4s;">
+                <p class="text-base sm:text-lg font-medium leading-normal text-gray-600 dark:text-gray-400">Umidade Atual</p>
+                <p class="text-6xl sm:text-7xl font-bold tracking-tighter text-deep-green dark:text-gray-100">45%</p>
+                <div class="w-full max-w-xs sm:max-w-sm rounded-full bg-medium-green/20">
+                    <div class="h-2.5 sm:h-3 rounded-full bg-medium-green shadow-md" style="width: 45%;"></div>
+                </div>
+            </div>
+
+            <!-- Status Section -->
+            <div class="flex flex-col items-center gap-4 sm:gap-5 w-full animate-fade-in" style="animation-delay: 0.6s;">
+                <div class="flex h-10 sm:h-12 shrink-0 items-center justify-center gap-x-2 rounded-full bg-status-ok/10 px-6 py-2 border border-status-ok/20">
+                    <span class="material-symbols-outlined text-status-ok text-xl">water_drop</span>
+                    <p class="text-base sm:text-lg font-semibold text-status-ok">Solo úmido</p>
+                </div>
+                <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 text-center max-w-sm">
+                    A planta está bem hidratada. Mantenha o monitoramento para o próximo ciclo de rega.
+                </p>
+            </div>
+
+            <!-- Last Watered Section -->
+            <div class="flex flex-col items-center gap-1 sm:gap-2 w-full animate-fade-in" style="animation-delay: 0.8s;">
+                <p class="text-base sm:text-lg font-medium leading-normal text-gray-600 dark:text-gray-400">Última rega</p>
+                <p class="text-lg sm:text-xl font-medium leading-normal text-deep-green dark:text-gray-100">18/02/2025 — 14:32</p>
+            </div>
+
+            <!-- History Button -->
+            <a href="historical.html" class="mt-4 w-full max-w-xs rounded-xl bg-medium-green py-3 sm:py-4 text-base sm:text-lg font-bold text-white shadow-lg hover:bg-deep-green transition-colors animate-fade-in text-center"
+                    style="animation-delay: 1.0s;">
+                Histórico
+            </a>
+        </div>
+    </main>
+
+    <script type="module" src="./plant_details.js"></script>
+</body>
+
+</html>
